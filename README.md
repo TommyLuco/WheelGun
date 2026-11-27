@@ -9,7 +9,7 @@ to .NET 8 on Linux, with a native Avalonia desktop window instead of WinForms.
 It reads the sim's telemetry, works out what is happening in the session and speaks it:
 lap times, gaps, fuel, tyre temperatures, timers, flags and cars alongside.
 
-![Wheelgun main window](assets/wheelgun-window.png)
+![Wheelgun main window](assets/wheelgun-console.png)
 
 ## What it does
 
