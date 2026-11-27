@@ -1,0 +1,23 @@
+# Project-local .NET SDK
+.dotnet/
+
+# Upstream CrewChiefV4 checkout (2 GB+ including the voice pack); see README → Setup
+upstream/
+
+# Build output
+[Bb]in/
+[Oo]bj/
+linux/mock/wheelgun-mock
+
+# Voice packs and downloaded update zips
+sounds/
+*.zip
+
+# Freebuff Desktop chat metadata
+.freebuff/
+
+# Editors and OS noise
+.vs/
+.idea/
+*.user
+.DS_Store

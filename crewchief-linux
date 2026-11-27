@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Runs the Linux port of CrewChiefV4.
+# Uses the project-local .NET 8 SDK in .dotnet so no system install is needed.
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+dotnet_root="$here/.dotnet"
+
+if [ ! -x "$dotnet_root/dotnet" ]; then
+  echo "No local .NET SDK found in $dotnet_root" >&2
+  echo "Install it with:" >&2
+  echo "  curl -sSL https://dot.net/v1/dotnet-install.sh | bash -s -- --channel 8.0 --install-dir $dotnet_root" >&2
+  exit 1
+fi
+
+export DOTNET_ROOT="$dotnet_root"
+export PATH="$dotnet_root:$PATH"
+
+dll="$here/linux/bin/Release/net8.0/CrewChiefV4.Linux.dll"
+if [ ! -f "$dll" ]; then
+  "$dotnet_root/dotnet" build "$here/linux/CrewChiefV4.Linux.csproj" -c Release -v q --nologo >&2
+fi
+
+exec "$dotnet_root/dotnet" "$dll" "$@"

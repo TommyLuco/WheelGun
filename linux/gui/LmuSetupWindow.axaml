@@ -1,0 +1,47 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CrewChiefV4.Linux.Gui.LmuSetupWindow"
+        Title="Set up Le Mans Ultimate"
+        Width="560" Height="340"
+        CanResize="False"
+        WindowStartupLocation="CenterOwner"
+        Background="#0f1115">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="#8b949e" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#238636" />
+      <Setter Property="Foreground" Value="#ffffff" />
+      <Setter Property="Padding" Value="20,10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="Foreground" Value="#f0f6fc" />
+      <Setter Property="Padding" Value="16,10" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+  </Window.Styles>
+
+  <Border Background="#161b22" CornerRadius="10" Padding="22" Margin="18"
+          BorderBrush="#21262d" BorderThickness="1">
+    <StackPanel Spacing="14">
+      <TextBlock Text="Set up Le Mans Ultimate telemetry" FontSize="20" FontWeight="SemiBold"
+                 Foreground="#f0f6fc" />
+      <TextBlock TextWrapping="Wrap" Foreground="#adbac7"
+                 Text="Wheelgun can't read Le Mans Ultimate's telemetry yet, because Proton keeps the game's shared memory inside its Windows prefix." />
+      <TextBlock TextWrapping="Wrap" Foreground="#adbac7"
+                 Text="This will close Le Mans Ultimate, install the shared-memory plugin into the game and enable it. Nothing else on your PC is changed. You then start LMU again and press Start Wheelgun." />
+      <TextBlock Classes="caption" TextWrapping="Wrap"
+                 Text="If LMU still reports nothing, turn on Settings → Gameplay → Extra → Enable plugins." />
+      <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,6,0,0">
+        <Button Classes="primary" Content="Close LMU and set it up" Click="OnAccept" />
+        <Button Classes="secondary" Content="Not now" Click="OnCancel" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>

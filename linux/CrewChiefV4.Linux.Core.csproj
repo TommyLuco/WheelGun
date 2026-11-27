@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CrewChiefV4.Linux.Core</AssemblyName>
+    <RootNamespace>CrewChiefV4</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- StructHelper uses BinaryFormatter for the dump/replay path -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+    <NoWarn>CS0169;CS0414;CS0649;CS0108;CS0162;CS0219;CS0618;SYSLIB0011;SYSLIB0050;SYSLIB0051</NoWarn>
+  </PropertyGroup>
+
+  <!-- Real CrewChiefV4 sources. Nothing here is a reimplementation: these are the
+       upstream files, compiled as-is for net8.0. -->
+  <ItemGroup>
+    <Compile Include="..\upstream\CrewChiefV4\AllGames\GameDataReadException.cs" Link="upstream\GameDataReadException.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\PCars2\enums.cs" Link="upstream\PCars2\enums.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\PCars2\PCars2Struct.cs" Link="upstream\PCars2\PCars2Struct.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\PCars2\PCars2UDPTelemetryDataStruct.cs" Link="upstream\PCars2\PCars2UDPTelemetryDataStruct.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\PCars2\PCars2SharedMemoryReader.cs" Link="upstream\PCars2\PCars2SharedMemoryReader.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\PCars2\PCars2UDPreader.cs" Link="upstream\PCars2\PCars2UDPreader.cs" />
+    <!-- Le Mans Ultimate / rFactor 2: structs, buffer reader, LMU wrapper -->
+    <Compile Include="..\upstream\CrewChiefV4\LMU\LMUData.cs" Link="upstream\LMU\LMUData.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\LMU\LMUSharedMemoryReader.cs" Link="upstream\LMU\LMUSharedMemoryReader.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\RF2\MappedBuffer.cs" Link="upstream\RF2\MappedBuffer.cs" />
+    <Compile Include="..\upstream\CrewChiefV4\RF2\RF2SharedMemoryReader.cs" Link="upstream\RF2\RF2SharedMemoryReader.cs" />
+  </ItemGroup>
+
+  <!-- Linux build: platform replacements and the telemetry session -->
+  <ItemGroup>
+    <Compile Include="Port\*.cs" />
+    <Compile Include="Compat\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+</Project>

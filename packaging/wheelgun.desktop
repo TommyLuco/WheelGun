@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Wheelgun
+GenericName=Race Engineer
+Comment=Crew-chief radio engineer for Automobilista 2, Project CARS 2 and Le Mans Ultimate
+Exec=wheelgun
+Icon=wheelgun
+Terminal=false
+Categories=Game;
+Keywords=crewchief;crew chief;simracing;telemetry;spotter;AMS2;LMU;PCARS2;
+StartupNotify=true
+StartupWMClass=wheelgun

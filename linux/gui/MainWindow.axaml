@@ -1,0 +1,254 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CrewChiefV4.Linux.Gui.MainWindow"
+        Title="Wheelgun"
+        Icon="/Assets/wheelgun.png"
+        Width="1060" Height="880"
+        MinWidth="900" MinHeight="640"
+        Background="#0f1115">
+
+  <Window.Styles>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="Foreground" Value="#8b949e" />
+      <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.value">
+      <Setter Property="Foreground" Value="#f0f6fc" />
+      <Setter Property="FontSize" Value="26" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.stat">
+      <Setter Property="Foreground" Value="#f0f6fc" />
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="#161b22" />
+      <Setter Property="CornerRadius" Value="10" />
+      <Setter Property="Padding" Value="18" />
+      <Setter Property="BorderBrush" Value="#21262d" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.primary">
+      <Setter Property="Background" Value="#238636" />
+      <Setter Property="Foreground" Value="#ffffff" />
+      <Setter Property="Padding" Value="24,10" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="Button.secondary">
+      <Setter Property="Background" Value="#21262d" />
+      <Setter Property="Foreground" Value="#f0f6fc" />
+      <Setter Property="Padding" Value="16,8" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="TextBlock.packstatus">
+      <Setter Property="Foreground" Value="#adbac7" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="ProgressBar">
+      <Setter Property="Height" Value="6" />
+      <Setter Property="Minimum" Value="0" />
+      <Setter Property="Maximum" Value="1" />
+      <Setter Property="Foreground" Value="#2ea043" />
+      <Setter Property="Background" Value="#21262d" />
+    </Style>
+  </Window.Styles>
+
+  <Grid RowDefinitions="Auto,Auto,Auto,Auto,*,Auto" Margin="18">
+
+    <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+      <Menu Grid.Column="0">
+        <MenuItem Header="_File">
+          <MenuItem x:Name="StartMenuItem" Header="Start Wheelgun" />
+          <MenuItem x:Name="StopMenuItem" Header="Stop Wheelgun" />
+          <Separator />
+          <MenuItem x:Name="SetNameMenuItem" Header="Set your name…" />
+          <Separator />
+          <MenuItem x:Name="ExitMenuItem" Header="Exit" />
+        </MenuItem>
+        <MenuItem Header="_Downloads">
+          <MenuItem x:Name="CheckUpdatesMenuItem" Header="Check for updates" />
+          <MenuItem x:Name="InstallLmuPluginMenuItem" Header="Install LMU telemetry plugin (Proton)" />
+          <MenuItem x:Name="OpenSoundsMenuItem" Header="Open voice files folder" />
+        </MenuItem>
+        <MenuItem Header="_View">
+          <MenuItem x:Name="TestAudioMenuItem" Header="Test audio" />
+          <MenuItem x:Name="ClearLogMenuItem" Header="Clear console" />
+        </MenuItem>
+        <MenuItem Header="_Help">
+          <MenuItem x:Name="AboutMenuItem" Header="About Wheelgun" />
+        </MenuItem>
+      </Menu>
+      <TextBlock Grid.Column="1" x:Name="VersionText" Classes="caption"
+                 VerticalAlignment="Center" Text="Linux port" />
+    </Grid>
+
+    <StackPanel Grid.Row="1" Spacing="2" Margin="0,10,0,0">
+      <TextBlock Text="WHEELGUN" FontSize="28" FontWeight="Bold" Foreground="#e6edf3" />
+      <TextBlock x:Name="SubtitleText" Text="Linux port — race engineer console"
+                 Foreground="#8b949e" />
+    </StackPanel>
+
+    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="16" Margin="0,12,0,0">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="caption" Text="GAME" />
+        <ComboBox x:Name="GameCombo" Width="220" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="caption" Text="UDP PORT" />
+        <NumericUpDown x:Name="PortBox" Width="130" Minimum="1" Maximum="65535"
+                       Value="5606" FormatString="0" />
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="caption" Text="CONTROL" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button x:Name="StartButton" Classes="primary" Content="Start Wheelgun" />
+          <Button x:Name="StopButton" Classes="secondary" Content="Stop Wheelgun" IsEnabled="False" />
+        </StackPanel>
+      </StackPanel>
+      <StackPanel Spacing="4" Margin="8,0,0,0">
+        <TextBlock Classes="caption" Text="STATUS" />
+        <TextBlock x:Name="StatusText" Text="Idle" Foreground="#d29922"
+                   VerticalAlignment="Center" Margin="0,8,0,0" />
+      </StackPanel>
+    </StackPanel>
+
+    <Border Grid.Row="3" Classes="card" Margin="0,12,0,0">
+      <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto,Auto">
+
+        <StackPanel Grid.Row="0" Grid.ColumnSpan="3" Spacing="6">
+          <TextBlock Classes="caption" Text="LANGUAGE / VOICE PACK" />
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <ComboBox x:Name="LanguageCombo" Width="260" />
+            <Button x:Name="DownloadLanguageButton" Classes="secondary" Content="Download" />
+            <Button x:Name="InstallLanguageButton" Classes="secondary" Content="Install from file…" />
+            <TextBlock x:Name="LanguageStatusText" Classes="packstatus" Text="—" MaxWidth="360" />
+          </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6" Margin="0,10,12,0">
+          <TextBlock Classes="caption" Text="SOUND PACK" />
+          <TextBlock x:Name="SoundPackStatus" Classes="packstatus" Text="Checking…" />
+          <Button x:Name="SoundPackButton" Classes="secondary" Content="Download sound pack"
+                  HorizontalAlignment="Left" />
+          <ProgressBar x:Name="SoundPackProgress" Value="0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6" Margin="6,10,6,0">
+          <TextBlock Classes="caption" Text="DRIVER NAMES" />
+          <TextBlock x:Name="DriverNamesStatus" Classes="packstatus" Text="Checking…" />
+          <Button x:Name="DriverNamesButton" Classes="secondary" Content="Download driver names"
+                  HorizontalAlignment="Left" />
+          <ProgressBar x:Name="DriverNamesProgress" Value="0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Grid.Column="2" Spacing="6" Margin="12,10,0,0">
+          <TextBlock Classes="caption" Text="PERSONALISATIONS" />
+          <TextBlock x:Name="PersonalisationsStatus" Classes="packstatus" Text="Checking…" />
+          <Button x:Name="PersonalisationsButton" Classes="secondary" Content="Download personalisations"
+                  HorizontalAlignment="Left" />
+          <ProgressBar x:Name="PersonalisationsProgress" Value="0" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Grid.ColumnSpan="3" ColumnDefinitions="*,*" Margin="0,10,0,0">
+          <StackPanel Grid.Column="0" Spacing="4" Margin="0,0,12,0">
+            <TextBlock x:Name="MessagesVolumeLabel" Classes="caption" Text="MESSAGES VOLUME" />
+            <Slider x:Name="MessagesVolumeSlider" Minimum="0" Maximum="1"
+                    TickFrequency="0.01" IsSnapToTickEnabled="False" Value="1" />
+            <Button x:Name="TestVoiceButton" Classes="secondary" Content="Test voice"
+                    HorizontalAlignment="Left" Padding="12,6" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="4" Margin="12,0,0,0">
+            <TextBlock x:Name="BackgroundVolumeLabel" Classes="caption" Text="BACKGROUND VOLUME" />
+            <Slider x:Name="BackgroundVolumeSlider" Minimum="0" Maximum="1"
+                    TickFrequency="0.01" IsSnapToTickEnabled="False" Value="0.3" />
+          </StackPanel>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="4" ColumnDefinitions="2*,1.2*" Margin="0,12,0,0">
+      <Border Grid.Column="0" Classes="card" Margin="0,0,10,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="caption" Text="LIVE TELEMETRY" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock x:Name="SpeedText" Classes="value" FontSize="40" Text="0" />
+            <TextBlock Text="km/h" Foreground="#8b949e" FontSize="16"
+                       VerticalAlignment="Bottom" Margin="0,0,0,10" />
+            <TextBlock x:Name="SessionText" Text="—" Foreground="#8b949e" FontSize="16"
+                       VerticalAlignment="Bottom" Margin="12,0,0,12" />
+          </StackPanel>
+          <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto">
+            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2">
+              <TextBlock Classes="caption" Text="POSITION" />
+              <TextBlock x:Name="PositionText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="2">
+              <TextBlock Classes="caption" Text="LAP" />
+              <TextBlock x:Name="LapText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="0" Grid.Column="2" Spacing="2">
+              <TextBlock Classes="caption" Text="GEAR" />
+              <TextBlock x:Name="GearText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="RPM" />
+              <TextBlock x:Name="RpmText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="FUEL" />
+              <TextBlock x:Name="FuelText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="TYRES F / R" />
+              <TextBlock x:Name="TyresText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="GAP" />
+              <TextBlock x:Name="GapText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="BEST LAP" />
+              <TextBlock x:Name="BestLapText" Classes="stat" Text="—" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Grid.Column="2" Spacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="caption" Text="TIME LEFT" />
+              <TextBlock x:Name="SessionTimeText" Classes="stat" Text="—" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+        </ScrollViewer>
+      </Border>
+
+      <Border Grid.Column="1" Classes="card" Margin="10,0,0,0">
+        <Grid RowDefinitions="Auto,Auto,*">
+          <TextBlock Grid.Row="0" Classes="caption" Text="CONSOLE" />
+          <StackPanel Grid.Row="1" Spacing="6" Margin="0,10,0,0">
+            <TextBlock Classes="caption" Text="ASK THE ENGINEER" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Button x:Name="AskGapButton" Classes="secondary" Content="Gap"
+                      IsEnabled="False" Padding="12,6" />
+              <Button x:Name="AskFuelButton" Classes="secondary" Content="Fuel"
+                      IsEnabled="False" Padding="12,6" />
+              <Button x:Name="AskTyresButton" Classes="secondary" Content="Tyres"
+                      IsEnabled="False" Padding="12,6" />
+              <Button x:Name="AskTimeButton" Classes="secondary" Content="Time left"
+                      IsEnabled="False" Padding="12,6" />
+            </StackPanel>
+          </StackPanel>
+          <TextBox Grid.Row="2" x:Name="LogBox" Margin="0,10,0,0" IsReadOnly="True"
+                   AcceptsReturn="True" TextWrapping="Wrap" Background="Transparent"
+                   BorderThickness="0" Foreground="#adbac7" FontSize="12" />
+        </Grid>
+      </Border>
+    </Grid>
+
+    <TextBlock Grid.Row="5" x:Name="FooterText" Margin="0,16,0,0" Classes="caption"
+               TextWrapping="Wrap"
+               Text="Select a game and press Start. UDP sims: Options → System → UDP Frequency 1, Protocol 'Project CARS 2'. Le Mans Ultimate: telemetry is read from /dev/shm." />
+  </Grid>
+</Window>

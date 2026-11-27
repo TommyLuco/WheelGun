@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0.1" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#2b3542"/>
+      <stop offset="0.55" stop-color="#161c24"/>
+      <stop offset="1" stop-color="#0a0d12"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0" stop-color="#3ddc84" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#3ddc84" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dbe3ee"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6ceb84"/>
+      <stop offset="1" stop-color="#2aa844"/>
+    </linearGradient>
+  </defs>
+
+  <!-- app tile -->
+  <rect width="1024" height="1024" rx="224" fill="url(#tile)"/>
+  <rect width="1024" height="1024" rx="224" fill="url(#glow)"/>
+  <rect x="10" y="10" width="1004" height="1004" rx="215" fill="none"
+        stroke="#5a6675" stroke-width="4" opacity="0.4"/>
+
+  <g transform="translate(0,-12)">
+    <!-- headset: band, ear cups and boom mic -->
+    <path d="M 262 588 A 250 250 0 1 1 762 588"
+          fill="none" stroke="url(#white)" stroke-width="80" stroke-linecap="round"/>
+    <rect x="198" y="544" width="128" height="228" rx="64" fill="url(#white)"/>
+    <rect x="698" y="544" width="128" height="228" rx="64" fill="url(#white)"/>
+
+    <!-- the engineer's voice, between the cups -->
+    <g fill="url(#green)">
+      <rect x="349" y="614" width="46" height="118" rx="23"/>
+      <rect x="421" y="574" width="46" height="188" rx="23"/>
+      <rect x="493" y="494" width="46" height="238" rx="23"/>
+      <rect x="565" y="574" width="46" height="188" rx="23"/>
+      <rect x="637" y="614" width="46" height="118" rx="23"/>
+    </g>
+
+    <path d="M 720 760 C 700 812 668 830 640 830"
+          fill="none" stroke="url(#white)" stroke-width="22" stroke-linecap="round"/>
+    <rect x="586" y="802" width="70" height="52" rx="26" fill="url(#white)"
+          transform="rotate(-12 621 828)"/>
+  </g>
+</svg>

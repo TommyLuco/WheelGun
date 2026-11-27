@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>CrewChiefV4.Linux</AssemblyName>
+    <RootNamespace>CrewChiefV4.Linux</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <StartupObject>CrewChiefV4.Linux.LinuxProgram</StartupObject>
+    <!-- upstream StructHelper clones state with BinaryFormatter; .NET 8 needs this switch -->
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="LinuxProgram.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="CrewChiefV4.Linux.Core.csproj" />
+  </ItemGroup>
+
+</Project>
