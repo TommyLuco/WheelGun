@@ -24,8 +24,6 @@ lap times, gaps, fuel, tyre temperatures, timers, flags and cars alongside.
   the pack's own `voice/numbers` recordings.
 - **Ask the engineer** — a button for gap, fuel, tyres and time left. The Windows speech
   recogniser is not ported; these buttons call the same rules and answer immediately.
-- **Live telemetry card** — position, lap, gear, rpm, fuel, tyre temperatures, the gap that
-  matters, best lap and time left. Values the game has not published show as `—`.
 - **Sound pack manager** — the CrewChief catalogue: sound pack, driver names and
   personalisations, each with incremental updates, plus community language packs installed
   from a zip.

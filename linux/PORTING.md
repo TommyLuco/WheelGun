@@ -215,9 +215,7 @@ are handled: a timed session reports `mMaxLaps = 2147483647` (treated as "no lap
 and `mSectorFlag` holds values other than rF2's pending flag (`11` was seen), so only a
 `1` is treated as a local yellow.
 
-The live telemetry card shows the same numbers the engineer uses: position, lap, gear, rpm,
-fuel, front/rear tyre temperatures, the gap that matters (ahead, or behind when leading),
-best lap and time left. Values the game has not published show as `—` rather than zero.
+The engineer's numbers are spoken, not displayed: the window has no live telemetry card.
 
     ./crewchief-linux --audio-test   # plays a radio check and a spotter clip, exercises
                                      # start/stop and the urgent (interrupting) queue
@@ -239,9 +237,8 @@ but explain themselves instead of starting. Working today: Automobilista 2, Proj
 
 
 The main window follows the Windows console: menu bar (File, Downloads, View, Help), game
-and UDP controls with Start/Stop, a downloads dashboard, live telemetry and the console.
-The window opens at 1060x880 (minimum 900x640); the telemetry card scrolls if the screen is
-shorter, and the console card carries the Ask the engineer buttons.
+and UDP controls with Start/Stop, a downloads dashboard and the console. The window opens
+at 1060x880 (minimum 900x640), and the console card carries the Ask the engineer buttons.
 
 The dashboard is the Windows app's three-pack update area, wired to CrewChief's real
 catalogue and the same version files upstream uses:
@@ -312,7 +309,7 @@ Headless equivalents:
 | `Logging.cs` | `Port/Log.cs` | Upstream logs into the WinForms console and talks to toast notifications and `Properties.Settings`. |
 | `UserSettings.cs` | `Compat/UserSettingsCompat.cs` | Same `getInt`/`getString`/`getBool` surface backed by `~/.config/crewchief-linux/settings.json`. |
 | `Utilities.cs` (partial) | `Compat/UtilitiesCompat.cs` | Only `ResolveDataFile` and small file helpers are needed by the data path. |
-| `UserInterface/` (WinForms) | `gui/` (Avalonia) | WinForms cannot run on Linux. The Avalonia window mirrors the console: game selector, UDP port, Start/Stop, live telemetry, console log. |
+| `UserInterface/` (WinForms) | `gui/` (Avalonia) | WinForms cannot run on Linux. The Avalonia window mirrors the console: game selector, UDP port, Start/Stop, the console log. |
 | — | `Port/TelemetrySession.cs` | Background session that runs the reader and publishes decoded frames to a frontend. |
 | `MemoryMappedFile.OpenExisting` | `Port/SharedMemoryFiles.cs` | Windows named mappings are invisible to a native Linux process; opens the exported `/dev/shm` file instead. |
 | — | `Port/LMUSession.cs` | Selects the player's car out of the rF2/LMU buffers (speed, gear, RPM, fuel, place, lap, session, gaps, best lap, tyre/brake temperatures, pit state, session clock) and publishes snapshots. |
@@ -360,8 +357,8 @@ Each is marked with `// LINUX PORT` in the source.
   75312, rules 45272, extended 10152). The self-test writes those buffers to `/dev/shm`
   from upstream's structs and reads them back through the ported reader, decoding
   180 km/h, gear 4, 6700 rpm, 42 l, P3, lap 7, race.
-- LMU in the GUI: `--lmu --auto-start --smoke-test` ran 120 session frames / 118 rendered
-  frames from the same buffers.
+- LMU in the GUI: `--lmu --auto-start --smoke-test` decoded 120 telemetry frames from the
+  same buffers.
 - Downloads: against the live catalogue the window and `--packs` report sound pack 203
   (up to date), driver names 148 → 149 (download offered), personalisations up to date.
   `--download-pack drivers` fetched `update_149_driver_names.zip` (16 KB) from
@@ -426,10 +423,9 @@ Each is marked with `// LINUX PORT` in the source.
 - LMU self-test decode: the synthetic buffers have no tyre, gap or clock data, and the
   dump prints `—` for each instead of zero values; scoring's pit flag and best lap are read
   from the player car.
-- Window at 1060x880: rendered off-screen with `--screenshot`, showing position, lap, gear,
-  rpm, fuel, front/rear tyre temperatures, gap, best lap, time left and the Ask the
-  engineer buttons. The telemetry card scrolls below ~820 px of content height; the ask
-  buttons were not clicked (no audio device in the headless run).
+- Window at 1060x880: rendered off-screen with `--screenshot`, showing the console and the
+  Ask the engineer buttons. The ask buttons were not clicked (no audio device in the
+  headless run).
 - Not tested against a real sim; no game was available.
 
 ## Not ported yet

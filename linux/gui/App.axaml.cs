@@ -38,7 +38,7 @@ namespace CrewChiefV4.Linux.Gui
                         DispatcherTimer.RunOnce(
                             () =>
                             {
-                                Console.WriteLine($"smoke-test: window is up, session frames={window.SessionFrames}, rendered frames={window.FrameCount}");
+                                Console.WriteLine($"smoke-test: window is up, session frames={window.SessionFrames}, decoded frames={window.FrameCount}");
                                 desktop.Shutdown();
                             },
                             TimeSpan.FromSeconds(Program.SmokeSeconds));

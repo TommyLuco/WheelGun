@@ -26,23 +26,11 @@ namespace CrewChiefV4.Linux.Gui
 
         private ITelemetrySource session;
 
-        private TextBlock speedText;
-        private TextBlock gearText;
-        private TextBlock rpmText;
-        private TextBlock fuelText;
-        private TextBlock positionText;
-        private TextBlock lapText;
-        private TextBlock sessionText;
-        private TextBlock gapText;
-        private TextBlock bestLapText;
-        private TextBlock tyresText;
-        private TextBlock sessionTimeText;
         private Button askGapButton;
         private Button askFuelButton;
         private Button askTyresButton;
         private Button askTimeButton;
         private TextBlock statusText;
-        private TextBlock footerText;
         private TextBlock versionText;
         private TextBlock subtitleText;
         private TextBox logBox;
@@ -75,8 +63,6 @@ namespace CrewChiefV4.Linux.Gui
         private bool packsBusy;
         private bool languageBusy;
 
-        private DateTime lastRender = DateTime.MinValue;
-
         private long frames;
 
         public long FrameCount => frames;
@@ -87,23 +73,11 @@ namespace CrewChiefV4.Linux.Gui
         {
             InitializeComponent();
 
-            speedText = this.FindControl<TextBlock>("SpeedText");
-            gearText = this.FindControl<TextBlock>("GearText");
-            rpmText = this.FindControl<TextBlock>("RpmText");
-            fuelText = this.FindControl<TextBlock>("FuelText");
-            positionText = this.FindControl<TextBlock>("PositionText");
-            lapText = this.FindControl<TextBlock>("LapText");
-            sessionText = this.FindControl<TextBlock>("SessionText");
-            gapText = this.FindControl<TextBlock>("GapText");
-            bestLapText = this.FindControl<TextBlock>("BestLapText");
-            tyresText = this.FindControl<TextBlock>("TyresText");
-            sessionTimeText = this.FindControl<TextBlock>("SessionTimeText");
             askGapButton = this.FindControl<Button>("AskGapButton");
             askFuelButton = this.FindControl<Button>("AskFuelButton");
             askTyresButton = this.FindControl<Button>("AskTyresButton");
             askTimeButton = this.FindControl<Button>("AskTimeButton");
             statusText = this.FindControl<TextBlock>("StatusText");
-            footerText = this.FindControl<TextBlock>("FooterText");
             versionText = this.FindControl<TextBlock>("VersionText");
             subtitleText = this.FindControl<TextBlock>("SubtitleText");
             logBox = this.FindControl<TextBox>("LogBox");
@@ -660,31 +634,10 @@ namespace CrewChiefV4.Linux.Gui
                 : "Linux port — race engineer console";
         }
 
-        /// <summary>Fills the window with sample data (used by --smoke-test and --screenshot).</summary>
+        /// <summary>Fills the console with sample lines (used by --smoke-test and --screenshot).</summary>
         public void LoadDemoState()
         {
             gameCombo.SelectedItem = Games.Find("lmu") ?? gameCombo.SelectedItem;
-            Apply(new TelemetrySnapshot
-            {
-                SpeedKmh = 213.4f,
-                Gear = 4,
-                Rpm = 6691,
-                FuelLitres = 19.8f,
-                FuelPercent = 20f,
-                Position = 5,
-                Lap = 3,
-                RaceState = 2,
-                SessionState = 5,
-                GameState = 2,
-                SessionLabel = "race",
-                Frames = 18432,
-                ReceivedAt = DateTime.Now,
-                GapAheadSeconds = 0.9,
-                GapBehindSeconds = 4.6,
-                BestLapTimeSeconds = 101.2,
-                SessionTimeRemaining = 780,
-                TyreCelsius = new[] { 88.0f, 91.0f, 79.0f, 81.0f },
-            });
             Append("Connected: Project CARS 2 UDP on port 5606");
             Append("Telemetry 60 Hz, 12 participants, race session");
             Append("[info] Car ahead, 0.9 seconds. You're in his gearbox.");
@@ -831,53 +784,23 @@ namespace CrewChiefV4.Linux.Gui
 
         private void OnTelemetry(TelemetrySnapshot snapshot)
         {
+            frames = snapshot.Frames;
             if (snapshot.Frames == 1)
             {
                 Console.WriteLine("ui: first telemetry frame received");
                 OnSessionLog($"telemetry: {snapshot.SessionLabel}, P{snapshot.Position}, lap {snapshot.Lap}, " +
                              $"{snapshot.SpeedKmh:0} km/h, fuel {snapshot.FuelPercent:0}%");
+                Dispatcher.UIThread.Post(() =>
+                {
+                    statusText.Text = "Receiving telemetry";
+                    statusText.Foreground = Avalonia.Media.Brushes.LightGreen;
+                });
             }
             if (snapshot.SessionLabel != lastSessionLabel)
             {
                 lastSessionLabel = snapshot.SessionLabel;
                 OnSessionLog($"telemetry: session is now {snapshot.SessionLabel}");
             }
-            if ((DateTime.Now - lastRender).TotalMilliseconds < 80)
-            {
-                return;
-            }
-            lastRender = DateTime.Now;
-            Dispatcher.UIThread.Post(() => Apply(snapshot));
-        }
-
-        private void Apply(TelemetrySnapshot snapshot)
-        {
-            frames = snapshot.Frames;
-            speedText.Text = $"{snapshot.SpeedKmh:F0}";
-            gearText.Text = snapshot.Gear switch
-            {
-                -1 => "R",
-                0 => "N",
-                _ => snapshot.Gear.ToString(),
-            };
-            rpmText.Text = $"{snapshot.Rpm:F0}";
-            fuelText.Text = snapshot.FuelLitres > 0 ? $"{snapshot.FuelLitres:F1} l" : "—";
-            positionText.Text = snapshot.Position > 0 ? $"P{snapshot.Position}" : "—";
-            lapText.Text = snapshot.Lap > 0 ? snapshot.Lap.ToString() : "—";
-            sessionText.Text = snapshot.SessionLabel;
-            // The gap that matters: the car ahead, or the car chasing you when leading.
-            gapText.Text = TelemetryFormat.Gap(
-                snapshot.Position == 1 ? snapshot.GapBehindSeconds : snapshot.GapAheadSeconds);
-            bestLapText.Text = TelemetryFormat.Lap(snapshot.BestLapTimeSeconds);
-            tyresText.Text = TelemetryFormat.Tyres(snapshot.TyreCelsius);
-            sessionTimeText.Text = TelemetryFormat.SessionTime(snapshot.SessionTimeRemaining);
-
-            statusText.Text = $"Receiving telemetry · {snapshot.Frames} frames";
-            statusText.Foreground = Avalonia.Media.Brushes.LightGreen;
-            footerText.Text =
-                $"Last frame {snapshot.ReceivedAt:HH:mm:ss} · race state {snapshot.RaceState} · " +
-                $"session {snapshot.SessionState} · game {snapshot.GameState}" +
-                (snapshot.InPits ? " · in pits" : string.Empty);
         }
 
         private void OnSessionLog(string line) =>
